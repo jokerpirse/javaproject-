@@ -15,11 +15,145 @@ public class p279_MultipleInheritanceTest {
 	}
 }
 
+
+
+
+
+
+
 interface p276_Car{
 	public void showInfo();
 }
 
+
+
+
+
+
+
+
+
+
+
 class p276_PassengerCar implements p276_Car{
-	private int seats;//정원
-	public p276_PassengerCar() {seats =2;}
+    private int seats; // 정원
+
+    public p276_PassengerCar() { 
+        seats = 2;
+    }
+
+    public p276_PassengerCar(int n) {
+        seats = n;
+    }
+
+    public int getSeats() {
+        return seats;
+    }
+
+    public void setSeats(int n) {
+        seats = n;
+    }
+
+    public void showInfo() {
+        System.out.println("좌석 수 : " + seats);
+    }
 }
+
+
+
+
+
+
+
+
+
+class p277_Truck implements p277_ITruck{
+    private int payload;
+
+    public p277_Truck() {
+        payload = 100;
+    }
+
+    public p277_Truck(int w) {
+        payload = w;
+    }
+
+    public int getPayload() {
+        return payload;
+    }
+
+    public void setPayload(int w) {
+        payload = w;
+    }
+
+    public void showInfo() {
+        System.out.println("적재 하중 : " + payload);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+interface p277_ITruck extends p276_Car {
+    public int getPayload();
+    public void setPayload(int w);
+};
+
+
+
+
+
+
+class Pickup extends p276_PassengerCar implements p277_ITruck {
+    private int tow_capacity; // 견인 능력
+    p277_Truck p277_truck;
+
+    public Pickup() {
+        super(4);
+        p277_truck = new p277_Truck(1000);
+        tow_capacity = 10000;
+    }
+
+    public Pickup(int s, int w, int c) {
+        super(s);
+        p277_truck = new p277_Truck(w);
+        tow_capacity = c;
+    }
+
+    public void setCapacity(int c) {
+        tow_capacity = c;
+    }
+
+    public int getCapacity() {
+        return tow_capacity;
+    }
+
+    public void showInfo() {
+        System.out.println("좌석 수 : " +
+            getSeats() + ", 적재 하중 : " + getPayload()
+            + ", 견인 능력 : " + tow_capacity);
+    }
+
+    @Override
+    public int getPayload() {
+        // TODO Auto-generated method stub
+        return truck.getPayload();
+    }
+
+    @Override
+    public void setPayload(int w) {
+        // TODO Auto-generated method stub
+        truck.setPayload(w);
+    }
+}
+
+
+
+
+

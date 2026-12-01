@@ -1,39 +1,45 @@
 package 장제하;
 
+
 public class p279_MultipleInheritanceTest {
 	public static void main (String[] args) {
 		
-		p276_Car [] p276_cars = new p276_Car[3];
+		p276_Car [] p276_cars = new p276_Car[3]; //1
 		
-		p276_cars[0] = new p276_PassengerCar();
-		p276_cars[1] = new p277_Truck(500);
-		p276_cars[2] = new Pickup(4, 2000, 10000);
+		p276_cars[0] = new p276_PassengerCar(); //2
+		p276_cars[1] = new p277_Truck(500); //4
+		p276_cars[2] = new Pickup(4, 2000, 10000); //6
 		
-		for (int i = 0; i < 3; i++) {
-			p276_cars[i].showInfo();
+		for (int i = 0; //12 
+				i < 3;  //13 //17 //21 //30
+				i++) //16  //20  //29
+		{
+			p276_cars[i].showInfo(); //14 //18 //22
 		}
 	}
 }
 
 
+
 interface p276_Car{
-	public void showInfo();
+	public void showInfo(); 
 }
+
 
 
 class p276_PassengerCar implements p276_Car{
     private int seats; // 정원
 
     public p276_PassengerCar() { 
-        seats = 2;
+        seats = 2; //3
     }
 
     public p276_PassengerCar(int n) {
-        seats = n;
+        seats = n; //8
     }
 
     public int getSeats() {
-        return seats;
+        return seats; //24
     }
 
     public void setSeats(int n) {
@@ -41,7 +47,7 @@ class p276_PassengerCar implements p276_Car{
     }
 
     public void showInfo() {
-        System.out.println("좌석 수 : " + seats);
+        System.out.println("좌석 수 : " + seats);  //15
     }
 }
 
@@ -51,15 +57,15 @@ class p277_Truck implements p277_ITruck{
     private int payload;
 
     public p277_Truck() {
-        payload = 100;
+        payload = 100; 
     }
 
     public p277_Truck(int w) {
-        payload = w;
+        payload = w; //5  //10
     }
 
     public int getPayload() {
-        return payload;
+        return payload; //27
     }
 
     public void setPayload(int w) {
@@ -67,7 +73,7 @@ class p277_Truck implements p277_ITruck{
     }
 
     public void showInfo() {
-        System.out.println("적재 하중 : " + payload);
+        System.out.println("적재 하중 : " + payload);  //19
     }
 }
 
@@ -88,10 +94,10 @@ class Pickup extends p276_PassengerCar implements p277_ITruck {
         tow_capacity = 10000;
     }
 
-    public Pickup(int s, int w, int c) {
-        super(s);
-        p277_truck = new p277_Truck(w);
-        tow_capacity = c;
+    public Pickup(int s, int w, int c) { 
+        super(s); //7
+        p277_truck = new p277_Truck(w); //9
+        tow_capacity = c; //11
     }
 
     public void setCapacity(int c) {
@@ -103,15 +109,15 @@ class Pickup extends p276_PassengerCar implements p277_ITruck {
     }
 
     public void showInfo() {
-        System.out.println("좌석 수 : " +
-            getSeats() + ", 적재 하중 : " + getPayload()
-            + ", 견인 능력 : " + tow_capacity);
+        System.out.println("좌석 수 : " + getSeats() + //23
+        		", 적재 하중 : " + getPayload() + //25
+        		", 견인 능력 : " + tow_capacity);   //28
     }
 
     @Override
     public int getPayload() {
         // TODO Auto-generated method stub
-        return p277_truck.getPayload();
+        return p277_truck.getPayload(); //26
     }
 
     @Override
